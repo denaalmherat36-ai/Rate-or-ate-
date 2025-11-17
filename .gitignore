@@ -1,3 +1,298 @@
-# Build folder and log file
-build/
-build.log
+<http lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الرسومات الكرتوني</title>
+    <style>
+        body {
+            font-family: "Arial", sans-serif;
+            background: #cfeaff;
+            margin: 0;
+        }
+
+        header {
+            background: #6ec1ff;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            font-size: 26px;
+            font-weight: bold;
+            border-bottom: 5px solid #4fa8e6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .upload-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .art-card {
+            background: #ffffff;
+            width: 260px;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.15);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .art-card:hover {
+            transform: scale(1.05);
+        }
+
+        .art-card img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .rating {
+            margin-top: 10px;
+        }
+
+        .star {
+            font-size: 25px;
+            cursor: pointer;
+            color: #b0b0b0;
+        }
+
+        .star.active {
+            color: gold;
+        }
+
+        @media (max-width: 600px) {
+            .art-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>🎨 معرض الرسومات – أسلوب كرتوني أزرق</header>
+
+    <!-- محرر إنشاء الإيموجي -->
+    <div class="container">
+        <div class="upload-box" style="background:#d9eeff; border:2px dashed #6ec1ff; margin-bottom:30px;">
+            <h3>اصنع إيموجيك بنفسك 🎨💙</h3>
+            <p>اختار اللون وارسم على اللوحة ثم احفظ الإيموجي.</p>
+
+            <div style="text-align:center; margin-bottom:10px;">
+                <label>لون الإيموجي:</label>
+                <input type="color" id="emojiColor" value="#ffe07d" style="width:60px; height:40px; border:none;">
+            </div>
+
+            <canvas id="emojiCanvas" width="250" height="250" style="background:white; border-radius:20px; box-shadow:0 0 10px rgba(0,0,0,0.2);"></canvas>
+            <br>
+            <button onclick="clearCanvas()">مسح</button>
+            <button onclick="saveEmoji()">حفظ الإيموجي</button>
+        </div>
+
+        <h3 style="text-align:center;">الإيموجيات اللي صنعها المستخدمون 👇
+            <br><br>
+            <label style="font-weight:bold;">رفع إيموجي جاهز (PNG):</label>
+            <input type="file" id="pngUpload" accept="image/png" onchange="uploadPNGEmoji()" style="margin-top:10px;">
+            <br><br> 👇</h3>
+        <div class="gallery" id="emojiGallery"></div>
+    </div>
+
+<script>
+    // إعداد الرسم
+    const canvas = document.getElementById("emojiCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    canvas.addEventListener("mousedown", () => drawing = true);
+    canvas.addEventListener("mouseup", () => drawing = false);
+    canvas.addEventListener("mousemove", draw);
+
+    function draw(e) {
+        if (!drawing) return;
+        let color = document.getElementById("emojiColor").value;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(e.offsetX, e.offsetY, 10, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function clearCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function saveEmoji() {
+        let gallery = document.getElementById("emojiGallery");
+        let imgURL = canvas.toDataURL();
+
+        let card = document.createElement("div");
+        card.className = "art-card";
+        card.innerHTML = `<img src="${imgURL}" style="width:120px;">`;
+
+        gallery.appendChild(card);
+        clearCanvas();
+    }
+
+    function uploadPNGEmoji() {
+        const file = document.getElementById('pngUpload').files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            let gallery = document.getElementById("emojiGallery");
+            let card = document.createElement("div");
+            card.className = "art-card";
+            card.innerHTML = `<img src="${e.target.result}" style="width:120px;">`;
+            gallery.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+    }
+</script>
+
+    <!-- قسم الإيموجيات المصممة -->
+    <div class="container">
+        <div class="upload-box" style="background:#d9eeff; border:2px dashed #6ec1ff;">
+            <h3>إيموجيات كرتونية صممناها لك 🎭💙</h3>
+            <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-top:15px;">
+                <!-- Emoji 1 -->
+                <svg width="90" height="90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#ffe07d" stroke="#e1b74c" stroke-width="4"/>
+                    <circle cx="35" cy="40" r="6" fill="#333"/>
+                    <circle cx="65" cy="40" r="6" fill="#333"/>
+                    <path d="M30 65 Q50 80 70 65" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Emoji 2 -->
+                <svg width="90" height="90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#b7e3ff" stroke="#6fb4e8" stroke-width="4"/>
+                    <circle cx="35" cy="40" r="6" fill="#fff"/>
+                    <circle cx="65" cy="40" r="6" fill="#fff"/>
+                    <path d="M35 70 Q50 55 65 70" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Emoji 3 -->
+                <svg width="90" height="90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#ffd1dc" stroke="#e68ca1" stroke-width="4"/>
+                    <circle cx="35" cy="40" r="6" fill="#333"/>
+                    <circle cx="65" cy="40" r="6" fill="#333"/>
+                    <path d="M30 60 Q50 45 70 60" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="70" r="6" fill="#e6577a"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="upload-box">
+            <h3>ارفع رسمتك هنا:</h3>
+            <input type="file" id="uploadInput" accept="image/*">
+            <button onclick="uploadImage()">نشر الرسمة</button>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+
+    </div>
+
+<script>
+    function uploadImage() {
+        const input = document.getElementById("uploadInput");
+        if (!input.files[0]) return alert("رجاءً اختاري صورة!");
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            addArtCard(e.target.result);
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+
+    function addArtCard(src) {
+        const gallery = document.getElementById("gallery");
+
+        const card = document.createElement("div");
+        card.className = "art-card";
+
+        card.innerHTML = `
+            <img src="${src}">
+            <div class="rating">
+                <span class="star" onclick="rate(this)">★</span>
+                <span class="star" onclick="rate(this)">★</span>
+                <span class="star" onclick="rate(this)">★</span>
+                <span class="star" onclick="rate(this)">★</span>
+                <span class="star" onclick="rate(this)">★</span>
+            </div>
+        `;
+
+        gallery.appendChild(card);
+    }
+
+    function rate(star) {
+        let stars = star.parentElement.children;
+        let index = Array.from(stars).indexOf(star);
+
+        for (let i = 0; i < stars.length; i++) {
+            stars[i].classList.toggle("active", i <= index);
+        }
+    }
+</script>
+
+    <!-- صفحات الحساب -->
+    <div id="accountPage" style="display:none; padding:20px; text-align:center;">
+        <h2>تسجيل الدخول</h2>
+        <input id="loginUser" type="text" placeholder="اسم المستخدم" style="padding:10px; width:80%; margin:5px;"><br>
+        <input id="loginPass" type="password" placeholder="كلمة المرور" style="padding:10px; width:80%; margin:5px;"><br>
+        <button onclick="login()">دخول</button>
+
+        <h3>أو إنشاء حساب جديد</h3>
+        <input id="regUser" type="text" placeholder="اسم المستخدم الجديد" style="padding:10px; width:80%; margin:5px;"><br>
+        <input id="regPass" type="password" placeholder="كلمة المرور" style="padding:10px; width:80%; margin:5px;"><br>
+        <button onclick="register()">إنشاء حساب</button>
+    </div>
+
+<script>
+    let users = {};
+
+    function openAccountPage() {
+        document.querySelector('.container').style.display = 'none';
+        document.getElementById('accountPage').style.display = 'block';
+    }
+
+    function register() {
+        let user = document.getElementById('regUser').value;
+        let pass = document.getElementById('regPass').value;
+        if(!user || !pass) return alert('املأ كل الحقول');
+        users[user] = pass;
+        alert('تم إنشاء الحساب بنجاح!');
+    }
+
+    function login() {
+        let user = document.getElementById('loginUser').value;
+        let pass = document.getElementById('loginPass').value;
+        if(users[user] === pass) {
+            alert('تم تسجيل الدخول!');
+            document.getElementById('accountPage').style.display = 'none';
+            document.querySelector('.container').style.display = 'block';
+        } else {
+            alert('معلومات غير صحيحة');
+        }
+    }
+</script>
+
+</body>
+</http>
